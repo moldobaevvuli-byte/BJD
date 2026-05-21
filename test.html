@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>БЖД — Тестирование</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;800;900&family=Golos+Text:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <nav>
+    <a href="bjd_main.html" class="logo">
+      <div class="logo-icon">🛡️</div>
+      БЖД
+    </a>
+    <div class="nav-links">
+      <a href="bjd_main.html">Главная</a>
+      <a href="module.html">Модули</a>
+      <a href="test.html" class="active">Тестирование</a>
+      <a href="raiting.html" class="nav-tab">Рейтинг</a>
+    </div>
+    <div class="nav-right">
+      <div class="nav-user">
+
+      </div>
+  </nav>
+
+  <div class="page">
+    <div class="page-header">
+      <div class="page-title-block">
+        <p class="page-label">📝 Система тестирования</p>
+        <h1 class="page-title">Выбери тест и проверь себя</h1>
+        <p class="page-sub">Пройди тест по любому модулю — получи мгновенный результат</p>
+      </div>
+    </div>
+
+    <div class="cat-tabs">
+      <button class="cat-btn active" onclick="filterTests('all',this)">
+        <span class="cat-dot" style="background:#4f6ef7"></span> Все тесты
+      </button>
+      <button class="cat-btn" onclick="filterTests('fire',this)">
+        <span class="cat-dot" style="background:#ff6b35"></span> 🔥 Пожарная безоп.
+      </button>
+      <button class="cat-btn" onclick="filterTests('med',this)">
+        <span class="cat-dot" style="background:#22d3a5"></span> 💊 Первая помощь
+      </button>
+      <button class="cat-btn" onclick="filterTests('elec',this)">
+        <span class="cat-dot" style="background:#00e5ff"></span> ⚡ Электробезоп.
+      </button>
+      <button class="cat-btn" onclick="filterTests('emergency',this)">
+        <span class="cat-dot" style="background:#fbbf24"></span> 🚨 ЧС
+      </button>
+      <button class="cat-btn" onclick="filterTests('rad',this)">
+        <span class="cat-dot" style="background:#a78bfa"></span> ☢️ Радиация
+      </button>
+    </div>
+
+    <div class="tests-grid" id="testsGrid">
+      <div class="test-card" data-cat="fire" style="--card-accent:linear-gradient(90deg,#ff6b35,#ff3a1a)">
+        <div class="tc-top">
+          <div class="tc-icon" style="background:rgba(255,107,53,.12)">🔥</div>
+          <span class="tc-badge badge-easy">Лёгкий</span>
+        </div>
+        <div class="tc-title">Основы пожарной безопасности</div>
+        <div class="tc-desc">Виды пожаров, классы горючих веществ, первичные средства тушения</div>
+        <div class="tc-meta">
+          <span>⏱ <strong>10 мин</strong></span>
+          <span>❓ <strong>5 вопр.</strong></span>
+          <span>✅ <strong>82%</strong> прошли</span>
+        </div>
+        <div class="tc-bar">
+          <div class="tc-fill" style="width:82%;background:linear-gradient(90deg,#ff6b35,#ff3a1a)"></div>
+        </div>
+        <button class="tc-btn" onclick="startTest('fire1')">Начать тест →</button>
+      </div>
+
+      <div class="test-card" data-cat="med" style="--card-accent:linear-gradient(90deg,var(--accent),var(--accent2))">
+        <div class="tc-top">
+          <div class="tc-icon" style="background:rgba(79,110,247,.12)">💊</div>
+          <span class="tc-badge badge-med">Средний</span>
+        </div>
+        <div class="tc-title">Первая медицинская помощь</div>
+        <div class="tc-desc">Алгоритм ПМП, остановка кровотечения, сердечно-лёгочная реанимация</div>
+        <div class="tc-meta">
+          <span>⏱ <strong>12 мин</strong></span>
+          <span>❓ <strong>5 вопр.</strong></span>
+          <span>✅ <strong>65%</strong> прошли</span>
+        </div>
+        <div class="tc-bar">
+          <div class="tc-fill" style="width:65%;background:linear-gradient(90deg,var(--accent),var(--accent2))"></div>
+        </div>
+        <button class="tc-btn" onclick="startTest('med1')">Начать тест →</button>
+      </div>
+
+      <div class="test-card" data-cat="elec" style="--card-accent:linear-gradient(90deg,#22d3a5,#00e5ff)">
+        <div class="tc-top">
+          <div class="tc-icon" style="background:rgba(34,211,165,.12)">⚡</div>
+          <span class="tc-badge badge-easy">Лёгкий</span>
+        </div>
+        <div class="tc-title">Электробезопасность</div>
+        <div class="tc-desc">Виды электротравм, группы допуска, защитные меры при работе с током</div>
+        <div class="tc-meta">
+          <span>⏱ <strong>8 мин</strong></span>
+          <span>❓ <strong>5 вопр.</strong></span>
+          <span>✅ <strong>40%</strong> прошли</span>
+        </div>
+        <div class="tc-bar">
+          <div class="tc-fill" style="width:40%;background:linear-gradient(90deg,#22d3a5,#00e5ff)"></div>
+        </div>
+        <button class="tc-btn" onclick="startTest('elec1')">Начать тест →</button>
+      </div>
+
+      <div class="test-card" data-cat="emergency" style="--card-accent:linear-gradient(90deg,#fbbf24,#f59e0b)">
+        <div class="tc-top">
+          <div class="tc-icon" style="background:rgba(251,191,36,.12)">🚨</div>
+          <span class="tc-badge badge-hard">Сложный</span>
+        </div>
+        <div class="tc-title">Чрезвычайные ситуации</div>
+        <div class="tc-desc">Классификация ЧС, структура РСЧС, защита населения при техногенных авариях</div>
+        <div class="tc-meta">
+          <span>⏱ <strong>15 мин</strong></span>
+          <span>❓ <strong>5 вопр.</strong></span>
+          <span>✅ <strong>20%</strong> прошли</span>
+        </div>
+        <div class="tc-bar">
+          <div class="tc-fill" style="width:20%;background:linear-gradient(90deg,#fbbf24,#f59e0b)"></div>
+        </div>
+        <button class="tc-btn" onclick="startTest('emergency1')">Начать тест →</button>
+      </div>
+
+      <div class="test-card" data-cat="rad" style="--card-accent:linear-gradient(90deg,#a78bfa,#7c3aed)">
+        <div class="tc-top">
+          <div class="tc-icon" style="background:rgba(124,58,237,.12)">☢️</div>
+          <span class="tc-badge badge-hard">Сложный</span>
+        </div>
+        <div class="tc-title">Радиационная защита</div>
+        <div class="tc-desc">Виды излучений, нормы радиационной безопасности, средства индивидуальной защиты</div>
+        <div class="tc-meta">
+          <span>⏱ <strong>15 мин</strong></span>
+          <span>❓ <strong>5 вопр.</strong></span>
+          <span>✅ <strong>5%</strong> прошли</span>
+        </div>
+        <div class="tc-bar">
+          <div class="tc-fill" style="width:5%;background:linear-gradient(90deg,#a78bfa,#7c3aed)"></div>
+        </div>
+        <button class="tc-btn" onclick="startTest('rad1')">Начать тест →</button>
+      </div>
+
+      <div class="test-card" data-cat="fire" style="--card-accent:linear-gradient(90deg,#ff6b35,#fbbf24)">
+        <div class="tc-top">
+          <div class="tc-icon" style="background:rgba(255,107,53,.12)">🌊</div>
+          <span class="tc-badge badge-med">Средний</span>
+        </div>
+        <div class="tc-title">Природные катастрофы</div>
+        <div class="tc-desc">Землетрясения, наводнения, ураганы — правила поведения и выживания</div>
+        <div class="tc-meta">
+          <span>⏱ <strong>10 мин</strong></span>
+          <span>❓ <strong>5 вопр.</strong></span>
+          <span>✅ <strong>10%</strong> прошли</span>
+        </div>
+        <div class="tc-bar">
+          <div class="tc-fill" style="width:10%;background:linear-gradient(90deg,#ff6b35,#fbbf24)"></div>
+        </div>
+        <button class="tc-btn" onclick="startTest('nature1')">Начать тест →</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="testModal">
+    <div class="modal-box">
+      <div class="modal-topbar">
+        <div>
+          <div class="modal-title" id="mTitle">Пожарная безопасность</div>
+          <div class="modal-sub" id="mSub">Вопрос 1 из 5</div>
+        </div>
+        <div class="modal-timer"><span class="timer-icon">⏱</span><span id="timerDisplay">10:00</span></div>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+
+      <div class="modal-progress">
+        <div class="modal-progress-fill" id="progressFill" style="width:0%"></div>
+      </div>
+
+      <div id="questionScreen">
+        <div class="modal-body">
+          <div class="q-counter">
+            <span id="qNum">Вопрос 1 / 5</span>
+            <div class="q-dots" id="qDots"></div>
+          </div>
+          <p class="q-text" id="qText">Вопрос загружается...</p>
+          <div class="options" id="optionsContainer"></div>
+          <div class="feedback-row" id="feedbackRow">
+            <span class="fb-icon" id="fbIcon"></span>
+            <span id="fbText"></span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="skip-btn" id="skipBtn" onclick="skipQuestion()">Пропустить</button>
+          <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Следующий <span>→</span></button>
+        </div>
+      </div>
+
+      <div class="results-screen" id="resultsScreen">
+        <div class="results-circle" id="resultsCircle">
+          <div class="results-score" id="resultsScore">0<sup>%</sup></div>
+          <div class="results-label">результат</div>
+        </div>
+        <div class="results-title" id="resultsTitle">Тест завершён!</div>
+        <div class="results-sub" id="resultsSub">Молодец, продолжай в том же духе</div>
+        <div class="results-stats">
+          <div class="rs-card">
+            <div class="rs-num" id="rsCorrect" style="color:#22d3a5">0</div>
+            <div class="rs-lbl">Верных</div>
+          </div>
+          <div class="rs-card">
+            <div class="rs-num" id="rsWrong" style="color:#ff8080">0</div>
+            <div class="rs-lbl">Ошибок</div>
+          </div>
+          <div class="rs-card">
+            <div class="rs-num" id="rsTime" style="color:var(--accent)">0:00</div>
+            <div class="rs-lbl">Времени</div>
+          </div>
+        </div>
+        <div class="results-btns">
+          <button class="res-btn ghost" onclick="closeModal()">← К тестам</button>
+          <button class="res-btn primary" onclick="retryTest()">Пройти снова →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="jak.js" defer></script>
+</body>
+
+</html>

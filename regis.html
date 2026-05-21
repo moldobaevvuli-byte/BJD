@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>БЖД — Регистрация</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Golos+Text:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="auth-page">
+  <div class="bg-glow1"></div>
+  <div class="bg-glow2"></div>
+  <div class="bg-grid"></div>
+
+  <div class="wrap">
+    <a href="bjd_main.html" class="logo">
+      <div class="logo-icon">🛡️</div>
+      <span class="logo-text">БЖД</span>
+    </a>
+
+    <div class="card">
+      <div class="tabs">
+        <button class="tab-btn active" id="tabReg" onclick="switchTab('reg')">Регистрация</button>
+        <button class="tab-btn" id="tabLogin" onclick="switchTab('login')">Войти</button>
+      </div>
+
+      <div id="formReg">
+        <div class="success-screen" id="successScreen">
+          <div class="success-icon">✅</div>
+          <div class="success-title">Добро пожаловать!</div>
+          <div class="success-sub">Аккаунт успешно создан.<br>Начни изучать БЖД прямо сейчас.</div>
+          <button class="goto-btn" onclick="location.href='bjd_main.html'">Перейти к курсу →</button>
+        </div>
+
+        <div id="regContent">
+          <div class="form-title">Создать аккаунт</div>
+          <div class="form-sub">Зарегистрируйся и получи доступ ко всем материалам бесплатно</div>
+
+          <div class="field">
+            <label>Полное имя</label>
+            <div class="field-wrap">
+              <span class="field-icon">👤</span>
+              <input type="text" id="regName" placeholder="Алиса Иванова" oninput="validateName()">
+            </div>
+            <div class="err-msg" id="errName">⚠ Введите имя и фамилию</div>
+          </div>
+
+          <div class="field">
+            <label>Электронная почта</label>
+            <div class="field-wrap">
+              <span class="field-icon">✉️</span>
+              <input type="email" id="regEmail" placeholder="alice@example.com" oninput="validateEmail()">
+            </div>
+            <div class="err-msg" id="errEmail">⚠ Введите корректный e-mail</div>
+          </div>
+
+          <div class="field">
+            <label>Пароль</label>
+            <div class="field-wrap">
+              <span class="field-icon">🔒</span>
+              <input type="password" id="regPass" placeholder="Минимум 6 символов" oninput="validatePass()">
+              <button class="eye-btn" onclick="toggleEye('regPass',this)" tabindex="-1">👁</button>
+            </div>
+            <div class="strength-row" id="strengthBars">
+              <div class="strength-bar" id="sb1"></div>
+              <div class="strength-bar" id="sb2"></div>
+              <div class="strength-bar" id="sb3"></div>
+              <div class="strength-bar" id="sb4"></div>
+            </div>
+            <div class="err-msg" id="errPass">⚠ Пароль должен быть не менее 6 символов</div>
+          </div>
+
+          <div class="check-row" onclick="toggleCheck('agreeBox')">
+            <div class="check-box" id="agreeBox"></div>
+            <div class="check-label">Я согласен с <a href="#">условиями использования</a> и <a href="#">политикой
+                конфиденциальности</a></div>
+          </div>
+
+          <button type="button" class="submit-btn" id="regBtn" onclick="submitReg()">
+            <span class="btn-text">Зарегистрироваться →</span>
+            <div class="btn-spinner"></div>
+          </button>
+
+        </div>
+      </div>
+
+      <div id="formLogin" style="display:none">
+        <div class="form-title">С возвращением!</div>
+        <div class="form-sub">Войди в свой аккаунт, чтобы продолжить обучение</div>
+
+        <div class="field">
+          <label>Электронная почта</label>
+          <div class="field-wrap">
+            <span class="field-icon">✉️</span>
+            <input type="email" id="loginEmail" placeholder="alice@example.com">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Пароль</label>
+          <div class="field-wrap">
+            <span class="field-icon">🔒</span>
+            <input type="password" id="loginPass" placeholder="Ваш пароль">
+            <button class="eye-btn" onclick="toggleEye('loginPass',this)" tabindex="-1">👁</button>
+          </div>
+        </div>
+
+        <div style="text-align:right;margin-bottom:1.3rem">
+          <a href="#" style="font-size:.8rem;color:#8ba4ff;text-decoration:none">Забыл пароль?</a>
+        </div>
+
+        <button class="submit-btn" id="loginBtn" onclick="submitLogin()">
+          <span class="btn-text">Войти →</span>
+          <div class="btn-spinner"></div>
+        </button>
+
+
+      </div>
+    </div>
+
+    <div class="footer-note" id="footerNote">
+      Уже есть аккаунт? <a href="#" onclick="switchTab('login');return false">Войти</a>
+    </div>
+  </div>
+
+  <script src="jak.js" defer></script>
+</body>
+
+</html>
