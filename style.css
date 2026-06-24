@@ -1,9 +1,3 @@
-/* ═══════════════════════════════════════════════
-   БЖД.edu — Единый оптимизированный CSS
-   Страницы: Главная, Курс, Тестирование, Авторизация
-═══════════════════════════════════════════════ */
-
-/* ── 1. ПЕРЕМЕННЫЕ ── */
 :root {
   --bg: #090b13;
   --surface: #0f1220;
@@ -19,16 +13,6 @@
   --border: rgba(79, 110, 247, 0.18);
   --red: #ff5050;
 }
-
-/* ── 2. БАЗОВЫЕ НАСТРОЙКИ (RESET) ── */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
 html {
   scroll-behavior: smooth;
 }
@@ -40,7 +24,6 @@ body {
   overflow-x: hidden;
 }
 
-/* Шум-текстура на фоне */
 body::before {
   content: "";
   position: fixed;
@@ -50,7 +33,6 @@ body::before {
   z-index: 9000;
   opacity: 0.4;
 }
-
 /* Скроллбар */
 ::-webkit-scrollbar {
   width: 6px;
@@ -62,71 +44,6 @@ body::before {
   background: rgba(79, 110, 247, 0.35);
   border-radius: 3px;
 }
-
-/* ── 3. АНИМАЦИИ ── */
-@keyframes slideDown {
-  from {
-    opacity: 0;
-    transform: translateY(-20px);
-  }
-}
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-}
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-}
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-12px);
-  }
-}
-@keyframes floatIn {
-  from {
-    opacity: 0;
-    transform: translateY(-40%) translateX(40px);
-  }
-  to {
-    transform: translateY(-50%);
-  }
-}
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.4;
-  }
-}
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-@keyframes pop {
-  from {
-    transform: scale(0.5);
-    opacity: 0;
-  }
-}
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-}
-
-/* Scroll reveal утилиты */
 .reveal {
   opacity: 0;
   transform: translateY(30px);
@@ -153,7 +70,14 @@ body::before {
 .d5 {
   transition-delay: 0.5s;
 }
-
+/* ── 2. БАЗОВЫЕ НАСТРОЙКИ (RESET) ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 /* ── 4. НАВИГАЦИЯ ── */
 nav {
   position: fixed;
@@ -194,18 +118,15 @@ nav {
   justify-content: center;
   font-size: 16px;
 }
-
-/* Ссылки меню (универсальные для главной и внутренних страниц) */
 /* 1. Это контейнер, который держит ссылки в строку и толкает их вправо */
 .nav-links {
   display: flex;
   gap: 0.25rem;
-  margin-left: auto; /* Толкает меню вправо на главной странице */
+  margin-left: auto;
 }
 .nav-links + .nav-right {
   margin-left: 1.5rem;
 }
-/* 2. А это визуальный стиль самих ссылок (текст, отступы, цвет) */
 .nav-tab,
 .nav-links a {
   font-family: "Golos Text", sans-serif;
@@ -234,16 +155,12 @@ nav {
   color: #fff;
   background: linear-gradient(135deg, var(--accent), var(--accent2));
 }
-
-/* 3. Блок с кнопкой "Войти" */
 .nav-right {
-  margin-left: auto; /* Толкает прогресс-бар вправо на странице курса, где меню нет */
+  margin-left: auto;
   display: flex;
   align-items: center;
   gap: 1rem;
 }
-
-/* Кнопка в меню */
 .nav-cta {
   font-family: "Golos Text", sans-serif;
   font-size: 0.875rem;
@@ -262,8 +179,6 @@ nav {
   opacity: 0.88;
   transform: translateY(-1px);
 }
-
-/* Элементы авторизованного юзера (для внутренних страниц) */
 .nav-user {
   display: flex;
   align-items: center;
@@ -296,7 +211,7 @@ nav {
   color: var(--text);
 }
 
-/* ── 5. ГЛАВНАЯ СТРАНИЦА: HERO БЛОК ── */
+/*ГЛАВНАЯ СТРАНИЦА*/
 .hero {
   min-height: 100vh;
   display: flex;
@@ -611,7 +526,7 @@ h1 .line2 {
   color: var(--muted);
 }
 
-/* ── 6. ГЛАВНАЯ СТРАНИЦА: ОБЩИЕ СЕКЦИИ ── */
+/* ГЛАВНАЯ СТРАНИЦА */
 .section {
   padding: 6rem 4rem;
   position: relative;
@@ -905,7 +820,7 @@ h1 .line2 {
   position: relative;
 }
 
-/* ── 7. FOOTER ── */
+/*  FOOTER */
 footer {
   padding: 3rem 4rem;
   border-top: 1px solid var(--border);
@@ -942,9 +857,7 @@ footer p {
   font-size: 0.8rem;
   color: var(--muted);
 }
-/* ═══════════════════════════════════════════════
-   ── 8. УЧЕБНЫЕ МОДУЛИ (АККОРДЕОН - ОБНОВЛЕННЫЙ) ──
-═══════════════════════════════════════════════ */
+/* УЧЕБНЫЕ МОДУЛИ */
 
 .modules-container {
   max-width: 850px;
@@ -1059,7 +972,6 @@ footer p {
   position: relative;
 }
 
-/* 🟢 Кастомные галочки для списков внутри теории */
 .module-content li::before {
   content: "✓";
   position: absolute;
@@ -1069,10 +981,8 @@ footer p {
   font-weight: bold;
   font-size: 0.9rem;
 }
-
-/* 🟢 Состояние, когда карточка открыта (нажата) */
 .module-card.open {
-  border-color: var(--accent); /* Синяя рамка фиксируется */
+  border-color: var(--accent);
   background: rgba(
     19,
     23,
@@ -1088,8 +998,6 @@ footer p {
   opacity: 1;
   border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
-
-/* 🟢 Стрелка загорается цветом и переворачивается */
 .module-card.open .m-icon {
   transform: rotate(180deg);
   background: linear-gradient(135deg, var(--accent), var(--accent2));
@@ -1097,9 +1005,7 @@ footer p {
   border-color: transparent;
   box-shadow: 0 4px 15px rgba(79, 110, 247, 0.4);
 }
-/* ═══════════════════════════════════════════════
-   ── 9. СТРАНИЦА ТЕСТИРОВАНИЯ ──
-═══════════════════════════════════════════════ */
+/*  СТРАНИЦА ТЕСТИРОВАНИЯ  */
 .page {
   padding: 7rem 4rem 4rem;
   max-width: 1200px;
@@ -1131,7 +1037,6 @@ footer p {
   color: var(--muted);
   margin-top: 0.5rem;
 }
-/* ── КНОПКИ ВНИЗУ (Пропустить / Следующий) ── */
 .skip-btn {
   font-family: "Golos Text", sans-serif;
   font-size: 0.85rem;
@@ -1146,7 +1051,6 @@ footer p {
   color: var(--text);
 }
 
-/* ── ЭКРАН РЕЗУЛЬТАТОВ ── */
 .results-screen {
   display: none; /* Скрываем экран до конца теста */
   padding: 2rem 1.5rem 1.5rem;
@@ -1640,9 +1544,7 @@ footer p {
   pointer-events: auto;
 }
 
-/* ═══════════════════════════════════════════════
-   ── 10. СТРАНИЦА РЕГИСТРАЦИИ / ВХОДА ──
-═══════════════════════════════════════════════ */
+/* СТРАНИЦА РЕГИСТРАЦИИ / ВХОДА  */
 .auth-page {
   min-height: 100vh;
   display: flex;
@@ -1938,11 +1840,7 @@ footer p {
   color: #8ba4ff;
   text-decoration: none;
 }
-/* ═══════════════════════════════════════════════
-   ── 12. СТРАНИЦА РЕЙТИНГА (ИСПРАВЛЕННЫЙ) ──
-═══════════════════════════════════════════════ */
-
-/* Главный контейнер пьедестала */
+/* 12. СТРАНИЦА РЕЙТИНГА  */
 .podium-wrap {
   display: flex !important;
   align-items: flex-end !important;
@@ -1954,7 +1852,6 @@ footer p {
   width: 100%;
 }
 
-/* Базовый класс для карточек топ-3 */
 .podium-card {
   background: var(--card);
   border-radius: 20px;
@@ -1973,8 +1870,6 @@ footer p {
 .podium-card:hover {
   transform: translateY(-5px);
 }
-
-/* Оформление аватарок на пьедестале */
 .p-avatar {
   width: 56px;
   height: 56px;
@@ -2010,7 +1905,6 @@ footer p {
   color: var(--muted);
 }
 
-/* Круглые номерки над карточками */
 .p-rank {
   position: absolute;
   top: -15px;
@@ -2030,7 +1924,6 @@ footer p {
   z-index: 2;
 }
 
-/* Корона над первым местом */
 .p-crown {
   position: absolute;
   top: -42px;
@@ -2040,7 +1933,6 @@ footer p {
   z-index: 3;
 }
 
-/* Индивидуальная высота мест */
 .podium-1 {
   height: 260px !important;
   border-color: rgba(251, 191, 36, 0.4) !important;
@@ -2076,7 +1968,6 @@ footer p {
   border-color: #d97706;
 }
 
-/* ── Список остальных участников (с 4 места) ── */
 .rating-list {
   display: flex;
   flex-direction: column;
@@ -2180,18 +2071,14 @@ footer p {
     order: -1;
   }
 }
-/* ═══════════════════════════════════════════════
-   ── 11. АДАПТИВ ДЛЯ ТЕЛЕФОНОВ (MOBILE RESPONSIVE) ──
-═══════════════════════════════════════════════ */
+/*  АДАПТИВ ДЛЯ ТЕЛЕФОНОВ  */
 @media (max-width: 768px) {
-  /* 1. Снижаем общие отступы в шапке, чтобы освободить место */
   nav {
-    padding: 0 1rem; /* Было 0 4rem — съедало много места */
+    padding: 0 1rem;
     gap: 0.8rem;
     justify-content: space-between;
   }
 
-  /* 2. Уменьшаем размер логотипа */
   .logo {
     font-size: 1rem;
     margin-right: 0;
@@ -2202,26 +2089,23 @@ footer p {
     font-size: 14px;
   }
 
-  /* 3. Оптимизируем блок ссылок, чтобы они аккуратно скроллились горизонтально, если не влезают */
   .nav-links {
     margin-left: 0;
     gap: 0.2rem;
-    overflow-x: auto; /* Включает аккуратную прокрутку пальцем, если экран совсем маленький */
-    scrollbar-width: none; /* Прячет некрасивый скроллбар на Firefox */
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 
   .nav-links::-webkit-scrollbar {
-    display: none; /* Прячет некрасивый скроллбар на Chrome/Safari/iPhone */
+    display: none;
   }
 
-  /* 4. Немного уменьшаем отступы у самих кнопок-ссылок */
   .nav-tab,
   .nav-links a {
-    font-size: 0.75rem; /* Слегка уменьшаем шрифт текста */
-    padding: 0.4rem 0.6rem; /* Делаем кнопки компактнее */
+    font-size: 0.75rem;
+    padding: 0.4rem 0.6rem;
   }
 
-  /* 5. Если есть кнопка "Войти" справа, делаем её тоже меньше */
   .nav-right {
     margin-left: 0;
   }
